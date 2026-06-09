@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexbox Cheat Sheet — Complete Visual Reference</title>
+<meta name="description" content="Interactive CSS Flexbox cheat sheet with visual examples, live playground, and copy-paste patterns. Master every flex property instantly.">
+<meta property="og:title" content="Flexbox Cheat Sheet — Complete Visual Reference">
+<meta property="og:description" content="Interactive CSS Flexbox cheat sheet with visual examples, live playground, and copy-paste patterns.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flex-cheatsheet.pages.dev">
+<meta property="og:image" content="https://flex-cheatsheet.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://flex-cheatsheet.pages.dev">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Flexbox Cheat Sheet","url":"https://flex-cheatsheet.pages.dev","description":"Interactive CSS Flexbox cheat sheet with visual examples, live playground, and copy-paste patterns.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript"}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#c9d1d9;--heading:#f0f6fc;--accent:#58a6ff;--accent2:#7ee787;--accent3:#d2a8ff;--code-bg:#1c2128;--radius:8px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{color:var(--heading);line-height:1.3}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav .logo{font-weight:700;font-size:1.1rem;color:var(--heading)}
+nav a{font-size:.875rem;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a:hover{text-decoration:none;border-bottom-color:var(--accent)}
+
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+section+section{border-top:1px solid var(--border)}
+
+/* Hero */
+.hero{text-align:center;padding:80px 0 48px}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:16px}
+.hero p{font-size:1.15rem;max-width:640px;margin:0 auto 32px;color:var(--text)}
+.hero-badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;border:1px solid var(--border);color:var(--text)}
+
+/* Cards grid */
+.props-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px;margin-top:32px}
+@media(max-width:440px){.props-grid{grid-template-columns:1fr}}
+
+/* Property card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card-head{padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-head h3{font-size:1.05rem;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;color:var(--accent)}
+.card-head .copy-btn{background:none;border:1px solid var(--border);color:var(--text);padding:4px 10px;border-radius:6px;font-size:.75rem;cursor:pointer;white-space:nowrap;transition:all .2s}
+.card-head .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.card-head .copy-btn.copied{border-color:var(--accent2);color:var(--accent2)}
+.card-body{padding:0 20px 12px}
+.syntax{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:.82rem;background:var(--code-bg);padding:8px 12px;border-radius:6px;margin-bottom:10px;color:var(--accent3);word-break:break-all}
+.card-body p{font-size:.88rem;margin-bottom:8px}
+
+/* Visual demo box */
+.demo{padding:16px 20px 20px;background:var(--code-bg);border-top:1px solid var(--border)}
+.demo-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#8b949e;margin-bottom:10px}
+.demo-box{display:flex;gap:6px;padding:8px;background:rgba(88,166,255,.06);border:1px dashed var(--border);border-radius:6px;min-height:60px;flex-wrap:wrap;position:relative;transition:all .3s}
+.demo-box .box{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--heading);flex-shrink:0;transition:all .3s}
+.box1{background:#58a6ff}.box2{background:#7ee787}.box3{background:#d2a8ff}.box4{background:#f78166}.box5{background:#ffa657}
+.demo-box.col{flex-direction:column;align-items:stretch}
+.demo-box.col .box{width:100%;height:28px}
+
+/* Values pills */
+.values{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.val{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:.75rem;padding:2px 8px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.2);border-radius:4px;color:var(--accent);cursor:pointer;transition:all .2s}
+.val:hover,.val.active{background:rgba(88,166,255,.25);border-color:var(--accent)}
+
+/* Playground */
+.playground{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.pg-toolbar{display:flex;flex-wrap:wrap;gap:16px;padding:20px;border-bottom:1px solid var(--border)}
+.pg-group{display:flex;flex-direction:column;gap:6px}
+.pg-group label{font-size:.75rem;font-weight:600;color:#8b949e;text-transform:uppercase;letter-spacing:.04em}
+.pg-group select{background:var(--code-bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.85rem;font-family:inherit;cursor:pointer}
+.pg-group select:focus{outline:none;border-color:var(--accent)}
+.pg-stage{padding:24px;min-height:300px;display:flex;background:repeating-conic-gradient(rgba(255,255,255,.02) 0% 25%,transparent 0% 50%) 0 0/20px 20px}
+.pg-stage .pg-item{width:80px;min-height:60px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--heading);font-size:.85rem;transition:all .3s}
+.pg-code{border-top:1px solid var(--border);padding:16px 20px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:.82rem;color:var(--accent3);background:var(--code-bg);position:relative}
+.pg-code .copy-btn{position:absolute;top:12px;right:16px}
+
+/* Patterns */
+.pattern{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;overflow:hidden}
+.pattern-head{padding:20px;display:flex;justify-content:space-between;align-items:center}
+.pattern-head h3{font-size:1.05rem}
+.pattern-preview{padding:0 20px 16px;min-height:80px}
+.pattern-preview .demo-box{min-height:auto}
+.pattern-css{background:var(--code-bg);border-top:1px solid var(--border);padding:16px 20px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:.82rem;color:var(--accent3);white-space:pre-wrap;position:relative}
+.pattern-css .copy-btn{position:absolute;top:12px;right:16px}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px}
+.feature h3{font-size:1rem;margin-bottom:8px}
+.feature p{font-size:.88rem}
+.feature-icon{font-size:1.8rem;margin-bottom:12px}
+
+/* FAQ */
+.faq{max-width:720px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;background:var(--surface)}
+.faq-q{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--heading);font-size:.95rem}
+.faq-q::after{content:'+';font-size:1.2rem;color:var(--accent);transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:all .3s;font-size:.9rem;line-height:1.7}
+.faq-item.open .faq-a{padding:0 20px 16px;max-height:300px}
+
+/* Email */
+.email-section{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:48px 32px;max-width:560px;margin:0 auto}
+.email-section h2{font-size:1.5rem;margin-bottom:8px}
+.email-section p{margin-bottom:24px;font-size:.92rem}
+.email-form{display:flex;gap:8px;max-width:400px;margin:0 auto}
+.email-form input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--text);font-size:.9rem}
+.email-form input:focus{outline:none;border-color:var(--accent)}
+.email-form button{padding:10px 20px;background:var(--accent);color:#0d1117;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:.9rem;white-space:nowrap}
+.email-form button:hover{opacity:.9}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:40px 0 32px;text-align:center;font-size:.82rem;color:#8b949e}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+footer a{color:#8b949e}
+footer a:hover{color:var(--accent)}
+
+/* Cross links */
+.cross-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.cross-link{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;text-align:center;transition:border-color .2s}
+.cross-link:hover{border-color:var(--accent);text-decoration:none}
+.cross-link span{display:block;font-size:.75rem;color:#8b949e;margin-top:4px}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--accent2);color:#0d1117;padding:10px 20px;border-radius:6px;font-weight:600;font-size:.85rem;transform:translateY(80px);opacity:0;transition:all .3s;z-index:999}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Section heading */
+.section-head{text-align:center;margin-bottom:12px}
+.section-head h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:8px}
+.section-head p{color:#8b949e;max-width:560px;margin:0 auto}
+
+/* anchor offset for sticky nav */
+section[id]{scroll-margin-top:70px}
+
+/* responsive playground items */
+@media(max-width:600px){
+  .pg-stage .pg-item{width:50px;min-height:40px;font-size:.7rem}
+  .pg-toolbar{gap:10px}
+  .email-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⬡ Flexbox Cheat Sheet</div>
+  <a href="#container">Container</a>
+  <a href="#items">Items</a>
+  <a href="#playground">Playground</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#features">Features</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<!-- Hero -->
+<div class="container">
+<section class="hero">
+  <h1>Flexbox Cheat Sheet</h1>
+  <p>Complete visual reference for CSS Flexbox — every property, every value, with live demos and interactive playground.</p>
+  <div class="hero-badges">
+    <span class="badge">CSS Flexbox</span>
+    <span class="badge">Interactive</span>
+    <span class="badge">Copy &amp; Paste</span>
+    <span class="badge">Dark Theme</span>
+  </div>
+</section>
+
+<!-- Container Properties -->
+<section id="container">
+  <div class="section-head">
+    <h2>Container Properties</h2>
+    <p>Properties applied to the flex container (parent element)</p>
+  </div>
+  <div class="props-grid" id="container-grid"></div>
+</section>
+
+<!-- Item Properties -->
+<section id="items">
+  <div class="section-head">
+    <h2>Item Properties</h2>
+    <p>Properties applied to flex items (children)</p>
+  </div>
+  <div class="props-grid" id="items-grid"></div>
+</section>
+
+<!-- Playground -->
+<section id="playground">
+  <div class="section-head">
+    <h2>Interactive Playground</h2>
+    <p>Change container and item properties to see the layout update live</p>
+  </div>
+  <div class="playground">
+    <div class="pg-toolbar" id="pg-toolbar"></div>
+    <div class="pg-stage" id="pg-stage"></div>
+    <div class="pg-code" id="pg-code">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <code id="pg-code-text"></code>
+    </div>
+  </div>
+</section>
+
+<!-- Common Patterns -->
+<section id="patterns">
+  <div class="section-head">
+    <h2>Common Patterns</h2>
+    <p>Real-world layout recipes you can copy and use immediately</p>
+  </div>
+  <div id="patterns-list"></div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="section-head">
+    <h2>Why This Cheat Sheet</h2>
+    <p>Everything you need to master Flexbox in one page</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>Visual Examples</h3>
+      <p>Every property includes a rendered flex layout showing exactly what each value does — no guesswork.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>Interactive Playground</h3>
+      <p>Change any flex property in real time and watch the layout update instantly. The generated CSS updates as you tweak.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📋</div>
+      <h3>One-Click Copy</h3>
+      <p>Copy the CSS for any property value or common pattern with a single click. Ready to paste into your project.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🧩</div>
+      <h3>Real-World Patterns</h3>
+      <p>Centering, navbars, holy grail layout, card grids, sticky footers — production-ready snippets for common layouts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-head">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">What is the difference between justify-content and align-items?</div>
+      <div class="faq-a">justify-content aligns items along the main axis (horizontal by default), while align-items aligns items along the cross axis (vertical by default). If you change flex-direction to column, the axes swap. Think of justify-content as "main axis distribution" and align-items as "cross axis alignment".</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">When should I use Flexbox vs CSS Grid?</div>
+      <div class="faq-a">Use Flexbox for one-dimensional layouts — either a row or a column of items. Use Grid for two-dimensional layouts where you need to control both rows and columns simultaneously. Flexbox excels at distributing space within a single axis; Grid excels at defining entire layout structures. Many layouts combine both.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does flex: 1 actually do?</div>
+      <div class="faq-a">flex: 1 is shorthand for flex-grow: 1, flex-shrink: 1, flex-basis: 0%. It tells the item to grow to fill available space, shrink if needed, and start from zero width. This is the most common shorthand for making items equally share free space.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Email -->
+<section>
+  <div class="email-section">
+    <h2>Get Cheat Sheet Updates</h2>
+    <p>Receive updates when we add new patterns, properties, or interactive features.</p>
+    <form class="email-form" onsubmit="event.preventDefault();showToast('Subscribed!')">
+      <input type="email" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Cross Links -->
+<section>
+  <div class="section-head">
+    <h2>More Resources</h2>
+  </div>
+  <div class="cross-links">
+    <a class="cross-link" href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener">
+      CSS-Tricks Flexbox Guide<span>Comprehensive written guide</span>
+    </a>
+    <a class="cross-link" href="https://flexboxfroggy.com/" target="_blank" rel="noopener">
+      Flexbox Froggy<span>Learn Flexbox through a game</span>
+    </a>
+    <a class="cross-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener">
+      MDN Flexbox Docs<span>Official reference documentation</span>
+    </a>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="links">
+      <a href="#container">Container</a>
+      <a href="#items">Items</a>
+      <a href="#playground">Playground</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p>Flexbox Cheat Sheet — Built for developers who ship fast.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────
+const containerProps = [
+  {
+    name: 'display: flex',
+    syntax: 'display: flex | inline-flex',
+    desc: 'Defines a flex container. Block-level (flex) or inline-level (inline-flex). All direct children become flex items.',
+    demoStyle: 'display:flex;gap:6px;',
+    boxes: 4, col: false
+  },
+  {
+    name: 'flex-direction',
+    syntax: 'flex-direction: row | row-reverse | column | column-reverse',
+    desc: 'Establishes the main axis direction. row is left-to-right (default), column is top-to-bottom.',
+    demoStyle: 'display:flex;flex-direction:row;gap:6px;',
+    values: ['row','row-reverse','column','column-reverse'],
+    apply: (v) => `display:flex;flex-direction:${v};gap:6px;`,
+    col: v => v === 'column' || v === 'column-reverse',
+    boxes: 4
+  },
+  {
+    name: 'flex-wrap',
+    syntax: 'flex-wrap: nowrap | wrap | wrap-reverse',
+    desc: 'Controls whether items wrap onto multiple lines or stay on one line. nowrap is the default.',
+    demoStyle: 'display:flex;flex-wrap:wrap;gap:6px;',
+    values: ['nowrap','wrap','wrap-reverse'],
+    apply: (v) => `display:flex;flex-wrap:${v};gap:6px;`,
+    boxes: 8
+  },
+  {
+    name: 'justify-content',
+    syntax: 'justify-content: flex-start | flex-end | center | space-between | space-around | space-evenly',
+    desc: 'Aligns items along the main axis and distributes free space.',
+    demoStyle: 'display:flex;justify-content:center;gap:6px;',
+    values: ['flex-start','flex-end','center','space-between','space-around','space-evenly'],
+    apply: (v) => `display:flex;justify-content:${v};gap:6px;`,
+    boxes: 3
+  },
+  {
+    name: 'align-items',
+    syntax: 'align-items: stretch | flex-start | flex-end | center | baseline',
+    desc: 'Aligns items along the cross axis. stretch fills the container height (default).',
+    demoStyle: 'display:flex;align-items:center;gap:6px;height:80px;',
+    values: ['stretch','flex-start','flex-end','center','baseline'],
+    apply: (v) => `display:flex;align-items:${v};gap:6px;height:80px;`,
+    boxes: 3, heights: [36,52,28]
+  },
+  {
+    name: 'align-content',
+    syntax: 'align-content: flex-start | flex-end | center | space-between | space-around | stretch',
+    desc: 'Aligns rows of items when there is extra space in the cross axis. Only works with flex-wrap enabled.',
+    demoStyle: 'display:flex;flex-wrap:wrap;align-content:space-around;gap:6px;height:120px;',
+    values: ['flex-start','flex-end','center','space-between','space-around','stretch'],
+    apply: (v) => `display:flex;flex-wrap:wrap;align-content:${v};gap:6px;height:120px;`,
+    boxes: 8
+  },
+  {
+    name: 'gap',
+    syntax: 'gap: <length> | <percentage>',
+    desc: 'Sets the spacing between flex items. Shorthand for row-gap and column-gap.',
+    demoStyle: 'display:flex;gap:16px;',
+    values: ['4px','8px','16px','24px'],
+    apply: (v) => `display:flex;gap:${v};`,
+    boxes: 4
+  }
+];
+
+const itemProps = [
+  {
+    name: 'flex-grow',
+    syntax: 'flex-grow: <number> (default: 0)',
+    desc: 'Defines how much an item should grow relative to siblings. 0 means don\'t grow; 1 means grow equally.',
+    demoStyle: 'display:flex;gap:6px;',
+    itemStyle: ['', 'flex-grow:1', 'flex-grow:2'],
+    boxes: 3
+  },
+  {
+    name: 'flex-shrink',
+    syntax: 'flex-shrink: <number> (default: 1)',
+    desc: 'Defines how much an item should shrink when there isn\'t enough space. 0 prevents shrinking.',
+    demoStyle: 'display:flex;gap:6px;',
+    itemStyle: ['', 'flex-shrink:0', 'flex-shrink:2'],
+    boxes: 3, widths: [120, 120, 120]
+  },
+  {
+    name: 'flex-basis',
+    syntax: 'flex-basis: <length> | auto | content (default: auto)',
+    desc: 'Sets the initial main size of an item before free space is distributed.',
+    demoStyle: 'display:flex;gap:6px;',
+    itemStyle: ['flex-basis:auto', 'flex-basis:120px', 'flex-basis:60px'],
+    boxes: 3
+  },
+  {
+    name: 'flex (shorthand)',
+    syntax: 'flex: none | <flex-grow> <flex-shrink>? <flex-basis>?',
+    desc: 'Shorthand for flex-grow, flex-shrink, and flex-basis. Common values: 0, 1, auto, none.',
+    demoStyle: 'display:flex;gap:6px;',
+    values: ['0 1 auto','1 1 0%','0 0 auto','1','auto'],
+    apply: (v, i) => { const s = ['','','']; s[i % 3] = `flex:${v}`; return s; },
+    boxes: 3
+  },
+  {
+    name: 'align-self',
+    syntax: 'align-self: auto | flex-start | flex-end | center | baseline | stretch',
+    desc: 'Overrides the container\'s align-items for a single item.',
+    demoStyle: 'display:flex;align-items:flex-start;gap:6px;height:80px;',
+    itemStyle: ['', 'align-self:center', 'align-self:flex-end'],
+    boxes: 3, heights: [36, 36, 36]
+  },
+  {
+    name: 'order',
+    syntax: 'order: <integer> (default: 0)',
+    desc: 'Controls the visual order of items. Lower values appear first. Does not change DOM order.',
+    demoStyle: 'display:flex;gap:6px;',
+    itemStyle: ['order:2', 'order:-1', 'order:1'],
+    boxes: 3
+  }
+];
+
+const patterns = [
+  {
+    name: 'Perfect Centering',
+    css: `.center-me {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}`,
+    containerStyle: 'display:flex;justify-content:center;align-items:center;height:100px;',
+    boxes: 1
+  },
+  {
+    name: 'Navbar Layout',
+    css: `.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 20px;\n}`,
+    containerStyle: 'display:flex;justify-content:space-between;align-items:center;padding:8px 16px;',
+    boxes: 3, labels: ['Logo','Nav Links','Button'], widths: [60, 120, 70]
+  },
+  {
+    name: 'Sidebar Layout',
+    css: `.layout {\n  display: flex;\n  min-height: 100vh;\n}\n.sidebar {\n  flex: 0 0 240px;\n}\n.main {\n  flex: 1;\n}`,
+    containerStyle: 'display:flex;height:80px;',
+    boxes: 2, labels: ['Sidebar','Main'], widths: [80, null], itemStyles: ['flex:0 0 80px','flex:1']
+  },
+  {
+    name: 'Holy Grail Layout',
+    css: `.holy-grail {\n  display: flex;\n  min-height: 100vh;\n}\n.left  { flex: 0 0 200px; }\n.center { flex: 1; }\n.right { flex: 0 0 200px; }`,
+    containerStyle: 'display:flex;height:80px;',
+    boxes: 3, labels: ['Left','Center','Right'], itemStyles: ['flex:0 0 70px','flex:1','flex:0 0 70px']
+  },
+  {
+    name: 'Card Grid',
+    css: `.card-grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.card-grid > * {\n  flex: 1 1 250px;\n}`,
+    containerStyle: 'display:flex;flex-wrap:wrap;gap:8px;',
+    boxes: 6, itemStyles: ['flex:1 1 80px','flex:1 1 80px','flex:1 1 80px','flex:1 1 80px','flex:1 1 80px','flex:1 1 80px']
+  },
+  {
+    name: 'Sticky Footer',
+    css: `body {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\nmain {\n  flex: 1;\n}`,
+    containerStyle: 'display:flex;flex-direction:column;height:100px;',
+    boxes: 2, labels: ['Content','Footer'], itemStyles: ['flex:1',''], heights: [null, 30], col: true
+  },
+  {
+    name: 'Equal Height Columns',
+    css: `.columns {\n  display: flex;\n  gap: 16px;\n}\n.columns > * {\n  flex: 1;\n}`,
+    containerStyle: 'display:flex;gap:8px;',
+    boxes: 3, itemStyles: ['flex:1','flex:1','flex:1'], heights: [null, null, null]
+  }
+];
+
+// ── Renderers ─────────────────────────────────────────────────────────────
+function makeBoxes(n, opts = {}) {
+  const colors = ['box1','box2','box3','box4','box5'];
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const c = colors[i % colors.length];
+    const lbl = (opts.labels && opts.labels[i]) || (i + 1);
+    const w = (opts.widths && opts.widths[i]) ? `width:${opts.widths[i]}px;min-width:${opts.widths[i]}px;` : '';
+    const h = (opts.heights && opts.heights[i]) ? `height:${opts.heights[i]}px;` : '';
+    html += `<div class="box ${c}" style="${w}${h}">${lbl}</div>`;
+  }
+  return html;
+}
+
+function copyBtn(text) {
+  return `<button class="copy-btn" onclick="copyText(this,'${encodeURIComponent(text)}')">Copy</button>`;
+}
+
+function renderPropCard(prop, target) {
+  const grid = document.getElementById(target);
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  let demoHtml = '';
+  const isCol = prop.col === true || (typeof prop.col === 'function' && prop.col('column'));
+  const demoBoxClass = isCol ? 'demo-box col' : 'demo-box';
+
+  if (prop.values) {
+    // Interactive values
+    const id = 'demo-' + Math.random().toString(36).slice(2, 8);
+    const defaultVal = prop.values[0];
+    const defaultStyle = prop.apply ? prop.apply(defaultVal) : prop.demoStyle;
+    demoHtml = `<div class="demo">
+      <div class="demo-label">Visual Example</div>
+      <div class="${demoBoxClass}" id="${id}" style="${defaultStyle}">${makeBoxes(prop.boxes, prop)}</div>
+      <div class="values">${prop.values.map((v, i) =>
+        `<span class="val${i === 0 ? ' active' : ''}" onclick="switchDemo('${id}','${v}',this,'${target === 'container-grid' ? 'c' : 'i'}',${prop.boxes},'${encodeURIComponent(JSON.stringify(prop))}')">${v}</span>`
+      ).join('')}</div>
+    </div>`;
+  } else if (prop.itemStyle) {
+    // Item-specific styles
+    const colors = ['box1','box2','box3','box4','box5'];
+    let boxes = '';
+    for (let i = 0; i < prop.boxes; i++) {
+      const c = colors[i % colors.length];
+      const w = (prop.widths && prop.widths[i]) ? `width:${prop.widths[i]}px;min-width:${prop.widths[i]}px;` : '';
+      const h = (prop.heights && prop.heights[i]) ? `height:${prop.heights[i]}px;` : '';
+      boxes += `<div class="box ${c}" style="${w}${h}${prop.itemStyle[i] || ''}">${i + 1}</div>`;
+    }
+    demoHtml = `<div class="demo"><div class="demo-label">Visual Example</div><div class="${demoBoxClass}" style="${prop.demoStyle}">${boxes}</div></div>`;
+  } else {
+    demoHtml = `<div class="demo"><div class="demo-label">Visual Example</div><div class="${demoBoxClass}" style="${prop.demoStyle}">${makeBoxes(prop.boxes, prop)}</div></div>`;
+  }
+
+  const copyText_val = prop.syntax;
+  card.innerHTML = `
+    <div class="card-head">
+      <h3>${prop.name}</h3>
+      ${copyBtn(copyText_val)}
+    </div>
+    <div class="card-body">
+      <div class="syntax">${prop.syntax}</div>
+      <p>${prop.desc}</p>
+    </div>
+    ${demoHtml}`;
+  grid.appendChild(card);
+}
+
+containerProps.forEach(p => renderPropCard(p, 'container-grid'));
+itemProps.forEach(p => renderPropCard(p, 'items-grid'));
+
+// ── Switch demo for interactive values ─────────────────────────────────
+function switchDemo(id, value, el, type, boxes, encodedProp) {
+  const prop = JSON.parse(decodeURIComponent(encodedProp));
+  const demo = document.getElementById(id);
+  // Update active state
+  el.parentElement.querySelectorAll('.val').forEach(v => v.classList.remove('active'));
+  el.classList.add('active');
+
+  if (prop.apply) {
+    // Container property
+    const style = prop.apply(value);
+    demo.setAttribute('style', style);
+    const isCol = typeof prop.col === 'function' ? prop.col(value) : prop.col;
+    demo.className = isCol ? 'demo-box col' : 'demo-box';
+    demo.innerHTML = makeBoxes(boxes, prop);
+  }
+}
+
+// ── Patterns ──────────────────────────────────────────────────────────
+const patternsList = document.getElementById('patterns-list');
+patterns.forEach(p => {
+  const div = document.createElement('div');
+  div.className = 'pattern';
+  const demoBoxes = p.itemStyles
+    ? p.boxes
+    : p.boxes;
+  let boxesHtml = '';
+  const colors = ['box1','box2','box3','box4','box5'];
+  for (let i = 0; i < demoBoxes; i++) {
+    const c = colors[i % colors.length];
+    const lbl = (p.labels && p.labels[i]) || (i + 1);
+    const w = (p.widths && p.widths[i]) ? `width:${p.widths[i]}px;min-width:${p.widths[i]}px;` : '';
+    const h = (p.heights && p.heights[i]) ? `height:${p.heights[i]}px;` : '';
+    const itemS = (p.itemStyles && p.itemStyles[i]) ? p.itemStyles[i] : '';
+    boxesHtml += `<div class="box ${c}" style="${w}${h}${itemS}">${lbl}</div>`;
+  }
+  const demoClass = p.col ? 'demo-box col' : 'demo-box';
+  div.innerHTML = `
+    <div class="pattern-head">
+      <h3>${p.name}</h3>
+      ${copyBtn(p.css)}
+    </div>
+    <div class="pattern-preview">
+      <div class="${demoClass}" style="${p.containerStyle}">${boxesHtml}</div>
+    </div>
+    <div class="pattern-css">${escapeHtml(p.css)}${copyBtn(p.css)}</div>`;
+  patternsList.appendChild(div);
+});
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── Playground ────────────────────────────────────────────────────────
+const pgOptions = {
+  'flex-direction': ['row','row-reverse','column','column-reverse'],
+  'flex-wrap': ['nowrap','wrap','wrap-reverse'],
+  'justify-content': ['flex-start','flex-end','center','space-between','space-around','space-evenly'],
+  'align-items': ['stretch','flex-start','flex-end','center','baseline'],
+  'align-content': ['stretch','flex-start','flex-end','center','space-between','space-around'],
+  'gap': ['0px','4px','8px','16px','24px'],
+  'Item 1 flex': ['0 1 auto','1 1 0%','0 0 auto','2 1 0%'],
+  'Item 2 flex': ['0 1 auto','1 1 0%','0 0 auto','2 1 0%'],
+  'Item 3 flex': ['0 1 auto','1 1 0%','0 0 auto','2 1 0%'],
+};
+const pgDefaults = {
+  'flex-direction':'row','flex-wrap':'nowrap','justify-content':'flex-start',
+  'align-items':'stretch','align-content':'stretch','gap':'8px',
+  'Item 1 flex':'0 1 auto','Item 2 flex':'0 1 auto','Item 3 flex':'0 1 auto'
+};
+const pgState = {...pgDefaults};
+
+const toolbar = document.getElementById('pg-toolbar');
+Object.keys(pgOptions).forEach(key => {
+  const g = document.createElement('div');
+  g.className = 'pg-group';
+  g.innerHTML = `<label>${key}</label><select onchange="pgUpdate('${key}',this.value)">
+    ${pgOptions[key].map(v => `<option value="${v}"${v === pgDefaults[key] ? ' selected' : ''}>${v}</option>`).join('')}
+  </select>`;
+  toolbar.appendChild(g);
+});
+
+const pgColors = ['#58a6ff','#7ee787','#d2a8ff'];
+function pgUpdate(key, val) {
+  pgState[key] = val;
+  renderPlayground();
+}
+function renderPlayground() {
+  const stage = document.getElementById('pg-stage');
+  const isCol = pgState['flex-direction'] === 'column' || pgState['flex-direction'] === 'column-reverse';
+  const wrap = pgState['flex-wrap'] !== 'nowrap';
+  const h = isCol ? `min-height:300px;` : `min-height:300px;`;
+  let containerCSS = `display:flex;flex-direction:${pgState['flex-direction']};flex-wrap:${pgState['flex-wrap']};justify-content:${pgState['justify-content']};align-items:${pgState['align-items']};align-content:${pgState['align-content']};gap:${pgState['gap']};${h}`;
+  stage.setAttribute('style', containerCSS);
+
+  let html = '';
+  for (let i = 1; i <= 3; i++) {
+    const flex = pgState[`Item ${i} flex`];
+    const w = isCol ? '' : 'width:80px;';
+    html += `<div class="pg-item" style="background:${pgColors[i-1]};${w}flex:${flex};">${i}</div>`;
+  }
+  stage.innerHTML = html;
+
+  // Generate code
+  const codeEl = document.getElementById('pg-code-text');
+  let css = `.container {\n  display: flex;\n`;
+  css += `  flex-direction: ${pgState['flex-direction']};\n`;
+  if (pgState['flex-wrap'] !== 'nowrap') css += `  flex-wrap: ${pgState['flex-wrap']};\n`;
+  css += `  justify-content: ${pgState['justify-content']};\n`;
+  css += `  align-items: ${pgState['align-items']};\n`;
+  if (wrap) css += `  align-content: ${pgState['align-content']};\n`;
+  css += `  gap: ${pgState['gap']};\n}\n`;
+  for (let i = 1; i <= 3; i++) {
+    const flex = pgState[`Item ${i} flex`];
+    if (flex !== '0 1 auto') css += `.item-${i} { flex: ${flex}; }\n`;
+  }
+  codeEl.textContent = css;
+}
+renderPlayground();
+
+// ── Copy helpers ──────────────────────────────────────────────────────
+function copyText(btn, encoded) {
+  const text = decodeURIComponent(encoded);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+function copyCode(btn) {
+  const code = document.getElementById('pg-code-text').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  });
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── FAQ toggle ────────────────────────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
